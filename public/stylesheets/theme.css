@@ -1,0 +1,110 @@
+/* ===================================
+   Vertex — Dark Mode
+   =================================== */
+
+[data-theme="dark"] {
+  --card:            #1a1412;
+  --muted:           #2a1f1b;
+  --border:          #3d2f29;
+  --secondary:       #2a1f1b;
+  --background:      #120e0c;
+  --foreground:      #f0e6e0;
+  --on-secondary:    #f0e6e0;
+  --card-foreground: #f0e6e0;
+  --muted-foreground:#a8948b;
+
+  --ring:            #ef6661;
+  --accent:          #ef6661;
+  --primary:         #ef6661;
+  --on-primary:      #111111;
+  --destructive:     #f0706a;
+  --on-destructive:  #111111;
+}
+
+[data-theme="dark"] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[data-theme="dark"] .brand { color: var(--foreground); }
+[data-theme="dark"] .nav-link { color: var(--foreground); }
+[data-theme="dark"] .nav-user { color: var(--foreground); }
+
+[data-theme="dark"] .form-input {
+  background: #1a1412;
+  color: var(--foreground);
+}
+[data-theme="dark"] .form-input::placeholder {
+  color: #5c4a42;
+}
+[data-theme="dark"] .form-input:disabled {
+  background: var(--muted);
+}
+
+[data-theme="dark"] .btn {
+  background: var(--card);
+  color: var(--foreground);
+}
+[data-theme="dark"] .btn-outline {
+  background: var(--card);
+}
+
+[data-theme="dark"] .content-body code {
+  background: var(--muted);
+}
+
+[data-theme="dark"] .comment-item {
+  border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .flash-success {
+  background: #1a3a1a; color: #8fdf8f;
+}
+[data-theme="dark"] .flash-error {
+  background: #3a1a1a; color: #df8f8f;
+}
+
+[data-theme="dark"] .alert-error {
+  background: #3a1a1a; color: #df8f8f;
+}
+
+[data-theme="dark"] .demo-hint {
+  background: var(--muted);
+}
+
+[data-theme="dark"] .tag {
+  background: var(--muted);
+}
+
+[data-theme="dark"] .stat-accent .stat-num { color: var(--accent); }
+[data-theme="dark"] .stat-positive .stat-num { color: #4caf7c; }
+[data-theme="dark"] .stat-negative .stat-num { color: var(--destructive); }
+
+[data-theme="dark"] .vote-btn.voted-up { color: #4caf7c; }
+[data-theme="dark"] .vote-btn.voted-down { color: var(--destructive); }
+
+[data-theme="dark"] .accepted-mark {
+  background: #4caf7c;
+}
+
+[data-theme="dark"] .btn-github {
+  background: #f0f0f0; color: #111;
+}
+
+[data-theme="dark"] .qd-meta,
+[data-theme="dark"] .qc-meta,
+[data-theme="dark"] .answer-meta,
+[data-theme="dark"] .comment-date,
+[data-theme="dark"] .page-info,
+[data-theme="dark"] .form-hint,
+[data-theme="dark"] .profile-joined,
+[data-theme="dark"] .empty-text,
+[data-theme="dark"] .qc-excerpt,
+[data-theme="dark"] .page-subtitle {
+  color: var(--muted-foreground);
+}
+
+[data-theme="dark"] .question-card:hover,
+[data-theme="dark"] .profile-list-item:hover {
+  background: var(--muted);
+}
