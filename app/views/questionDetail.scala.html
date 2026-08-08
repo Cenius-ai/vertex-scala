@@ -1,0 +1,135 @@
+@import helper._
+@import models.{QuestionView, AnswerView, CommentView, User}
+@(
+  qv: QuestionView,
+  answers: Seq[AnswerView],
+  questionComments: Seq[CommentView],
+  currentUser: User
+)(implicit request: RequestHeader)
+
+@isLoggedIn = @{ currentUser.id > 0 }
+
+@main(qv.question.title, currentUser, Html("""
+<script src="""" + routes.Assets.at("javascripts/vote.js") + """"></script>
+<script src="""" + routes.Assets.at("javascripts/comment.js") + """"></script>
+""")) {
+
+  <div class="question-detail">
+    <!-- Question header -->
+    <div class="qd-header">
+      <h1 class="qd-title">@qv.question.title</h1>
+      <div class="qd-meta">
+        <span class="qd-author">
+          <span class="avatar-sm">@qv.author.username.take(1).toUpperCase</span>
+          <a href="/users/@qv.author.id">@qv.author.username</a>
+        </span>
+        <span class="qd-date">asked @qv.question.createdAt.toLocalDate.toString</span>
+      </div>
+    </div>
+
+    <!-- Question body + voting -->
+    <div class="qd-body-row">
+      <div class="vote-col" data-votable-type="question" data-votable-id="@qv.question.id">
+        <button class="vote-btn vote-up @if(isLoggedIn){vote-active}" data-value="1" @if(!isLoggedIn){disabled title="Login to vote"}>▲</button>
+        <span class="vote-score" id="vote-score-question-@qv.question.id">@qv.voteScore</span>
+        <button class="vote-btn vote-down @if(isLoggedIn){vote-active}" data-value="-1" @if(!isLoggedIn){disabled title="Login to vote"}>▼</button>
+      </div>
+      <div class="qd-body">
+        <div class="content-body">@qv.question.body.replace("\n", "<br>")</div>
+
+        <!-- Question tags (simulated) -->
+        <div class="qd-tags">
+          <span class="tag">architecture</span>
+          <span class="tag">best-practices</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comments on question -->
+    <div class="comment-section" data-entity-type="question" data-entity-id="@qv.question.id">
+      <div class="comments-list" id="comments-question-@qv.question.id">
+        @questionComments.map { c =>
+          <div class="comment-item">
+            <span class="comment-author">@c.author.username</span>
+            <span class="comment-body">@c.comment.body</span>
+            <span class="comment-date">@c.comment.createdAt.toLocalDate.toString</span>
+          </div>
+        }
+      </div>
+      @if(isLoggedIn) {
+        <div class="comment-form">
+          <input type="text" class="comment-input form-input" placeholder="Add a comment..." data-entity-type="question" data-entity-id="@qv.question.id">
+          <button class="btn btn-sm btn-primary comment-submit">Post</button>
+        </div>
+      }
+    </div>
+
+    <!-- Answers section -->
+    <div class="answers-section">
+      <h2 class="section-title">@answers.size @if(answers.size == 1){Answer}else{Answers}</h2>
+
+      @answers.zipWithIndex.map { case (av, idx) =>
+        <div class="answer-card" id="answer-@av.answer.id">
+          <div class="answer-row">
+            <div class="vote-col" data-votable-type="answer" data-votable-id="@av.answer.id">
+              <button class="vote-btn vote-up @if(isLoggedIn){vote-active}" data-value="1" @if(!isLoggedIn){disabled title="Login to vote"}>▲</button>
+              <span class="vote-score" id="vote-score-answer-@av.answer.id">@av.voteScore</span>
+              <button class="vote-btn vote-down @if(isLoggedIn){vote-active}" data-value="-1" @if(!isLoggedIn){disabled title="Login to vote"}>▼</button>
+              @if(idx == 0 && answers.size > 1) {
+                <span class="accepted-mark" title="Top answer">✓</span>
+              }
+            </div>
+            <div class="answer-body">
+              <div class="content-body">@av.answer.body.replace("\n", "<br>")</div>
+              <div class="answer-meta">
+                <span class="answer-author">
+                  <span class="avatar-sm">@av.author.username.take(1).toUpperCase</span>
+                  <a href="/users/@av.author.id">@av.author.username</a>
+                </span>
+                <span class="answer-date">answered @av.answer.createdAt.toLocalDate.toString</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comments on answer -->
+          <div class="comment-section" data-entity-type="answer" data-entity-id="@av.answer.id">
+            <div class="comments-list" id="comments-answer-@av.answer.id">
+              @av.comments.map { c =>
+                <div class="comment-item">
+                  <span class="comment-author">@c.author.username</span>
+                  <span class="comment-body">@c.comment.body</span>
+                  <span class="comment-date">@c.comment.createdAt.toLocalDate.toString</span>
+                </div>
+              }
+            </div>
+            @if(isLoggedIn) {
+              <div class="comment-form">
+                <input type="text" class="comment-input form-input" placeholder="Add a comment..." data-entity-type="answer" data-entity-id="@av.answer.id">
+                <button class="btn btn-sm btn-primary comment-submit">Post</button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Your answer form -->
+    @if(isLoggedIn) {
+      <div class="answer-form-card">
+        <h3>Your Answer</h3>
+        @helper.form(action = routes.AnswerController.create(qv.question.id)) {
+          @CSRF.formField
+          <textarea name="body" class="form-input form-textarea" rows="8"
+                    placeholder="Share your knowledge..."></textarea>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Post Your Answer</button>
+          </div>
+        }
+      </div>
+    } else {
+      <div class="answer-form-card">
+        <p><a href="/login">Login</a> to post an answer.</p>
+      </div>
+    }
+  </div>
+}

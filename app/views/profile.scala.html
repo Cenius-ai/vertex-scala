@@ -1,0 +1,54 @@
+@import models.{ProfileView, User, Question, Answer}
+@(pv: ProfileView, currentUser: User)
+
+@main(pv.user.username + " — Profile", currentUser) {
+  <div class="profile-page">
+    <div class="profile-header">
+      <div class="profile-avatar-lg">@pv.user.username.take(1).toUpperCase</div>
+      <div class="profile-info">
+        <h1 class="profile-username">@pv.user.username</h1>
+        <p class="profile-joined">Member since @pv.user.createdAt.toLocalDate.toString</p>
+        @if(pv.user.bio.nonEmpty) {
+          <p class="profile-bio">@pv.user.bio</p>
+        }
+      </div>
+      @if(currentUser.id == pv.user.id) {
+        <a href="/profile/edit" class="btn btn-outline">Edit Profile</a>
+      }
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-section">
+        <h2 class="section-title">Questions (@pv.questions.size)</h2>
+        @if(pv.questions.isEmpty) {
+          <p class="empty-text">No questions yet.</p>
+        } else {
+          <div class="profile-list">
+            @pv.questions.map { q =>
+              <a href="/questions/@q.id" class="profile-list-item">
+                <span class="pli-title">@q.title</span>
+                <span class="pli-date">@q.createdAt.toLocalDate.toString</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="profile-section">
+        <h2 class="section-title">Answers (@pv.answers.size)</h2>
+        @if(pv.answers.isEmpty) {
+          <p class="empty-text">No answers yet.</p>
+        } else {
+          <div class="profile-list">
+            @pv.answers.map { a =>
+              <a href="/questions/@a.questionId" class="profile-list-item">
+                <span class="pli-title">@a.body.take(120)@if(a.body.length > 120){&hellip;}</span>
+                <span class="pli-date">@a.createdAt.toLocalDate.toString</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

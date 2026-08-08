@@ -1,0 +1,46 @@
+@import helper._
+@import models.User
+@(form: Form[Option[String]], currentUser: User)(implicit request: RequestHeader)
+
+@main("Edit Profile", currentUser) {
+  <div class="page-header">
+    <h1 class="page-title">Edit Profile</h1>
+    <p class="page-subtitle">Update your public information</p>
+  </div>
+
+  <div class="form-card">
+    @form.globalError.map { error =>
+      <div class="alert alert-error">@error.message</div>
+    }
+
+    @helper.form(action = routes.UserController.update()) {
+      @CSRF.formField
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" class="form-input" value="@currentUser.username" disabled>
+        <span class="form-hint">Username cannot be changed.</span>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-input" value="@currentUser.email" disabled>
+        <span class="form-hint">Email cannot be changed.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea id="bio" name="bio" class="form-input form-textarea" rows="4"
+                  placeholder="Tell the community about yourself..."
+                  maxlength="1000">@form("bio").value.getOrElse(currentUser.bio)</textarea>
+        @form.error("bio").map { e => <span class="form-error">@e.message</span> }
+        <span class="form-hint">Brief description for your public profile. Max 1000 characters.</span>
+      </div>
+
+      <div class="form-actions">
+        <a href="/users/@currentUser.id" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    }
+  </div>
+}

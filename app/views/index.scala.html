@@ -1,0 +1,70 @@
+@import models.{QuestionView, User}
+@(
+  questions: Seq[QuestionView],
+  page: Int,
+  totalPages: Int,
+  total: Int,
+  currentUser: User,
+)
+
+@main("Developer Q&A", currentUser) {
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Top Questions</h1>
+      <p class="page-subtitle">@total questions asked by the community</p>
+    </div>
+    @if(currentUser.id > 0) {
+      <a href="/questions/ask" class="btn btn-primary btn-lg">Ask a Question</a>
+    }
+  </div>
+
+  <div class="question-list">
+    @questions.map { qv =>
+      <a href="/questions/@qv.question.id" class="question-card">
+        <div class="qc-stats">
+          <div class="stat @if(qv.voteScore > 0){stat-positive}@if(qv.voteScore < 0){stat-negative}">
+            <span class="stat-num">@qv.voteScore</span>
+            <span class="stat-label">votes</span>
+          </div>
+          <div class="stat @if(qv.answerCount > 0){stat-accent}">
+            <span class="stat-num">@qv.answerCount</span>
+            <span class="stat-label">answers</span>
+          </div>
+        </div>
+        <div class="qc-body">
+          <h3 class="qc-title">@qv.question.title</h3>
+          <p class="qc-excerpt">@qv.question.body.take(200)@if(qv.question.body.length > 200){&hellip;}</p>
+          <div class="qc-meta">
+            <span class="avatar-sm">@qv.author.username.take(1).toUpperCase</span>
+            <span class="qc-author">@qv.author.username</span>
+            <span class="qc-date">@qv.question.createdAt.toLocalDate.toString</span>
+          </div>
+        </div>
+      </a>
+    }
+  </div>
+
+  @if(totalPages > 1) {
+    <div class="pagination">
+      @if(page > 1) {
+        <a href="/?page=@{page - 1}" class="btn btn-sm btn-outline">&larr; Prev</a>
+      }
+      <span class="page-info">Page @page of @totalPages</span>
+      @if(page < totalPages) {
+        <a href="/?page=@{page + 1}" class="btn btn-sm btn-outline">Next &rarr;</a>
+      }
+    </div>
+  }
+
+  @if(questions.isEmpty) {
+    <div class="empty-state">
+      <h2>No questions yet</h2>
+      <p>Be the first to ask a question!</p>
+      @if(currentUser.id > 0) {
+        <a href="/questions/ask" class="btn btn-primary">Ask a Question</a>
+      } else {
+        <a href="/login" class="btn btn-primary">Login to Ask</a>
+      }
+    </div>
+  }
+}

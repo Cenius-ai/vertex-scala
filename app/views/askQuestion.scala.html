@@ -1,0 +1,44 @@
+@import helper._
+@import models.User
+@(form: Form[(String, String)], currentUser: User)(implicit request: RequestHeader)
+
+@main("Ask a Question", currentUser) {
+  <div class="page-header">
+    <h1 class="page-title">Ask a Question</h1>
+    <p class="page-subtitle">Share your knowledge with the community</p>
+  </div>
+
+  <div class="form-card">
+    @form.globalError.map { error =>
+      <div class="alert alert-error">@error.message</div>
+    }
+
+    @helper.form(action = routes.QuestionController.create()) {
+      @CSRF.formField
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" class="form-input form-input-lg"
+               value="@form("title").value.getOrElse("")"
+               placeholder="e.g., How do I handle database connection pooling in microservices?"
+               maxlength="500" required autofocus>
+        @form.error("title").map { e => <span class="form-error">@e.message</span> }
+        <span class="form-hint">Be specific and imagine you're asking a colleague.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="body">Body</label>
+        <textarea id="body" name="body" class="form-input form-textarea"
+                  placeholder="Describe your problem in detail. Include code snippets, error messages, and what you've tried so far."
+                  rows="12" required>@form("body").value.getOrElse("")</textarea>
+        @form.error("body").map { e => <span class="form-error">@e.message</span> }
+        <span class="form-hint">Include all the details someone would need to answer your question.</span>
+      </div>
+
+      <div class="form-actions">
+        <a href="/" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary btn-lg">Post Your Question</button>
+      </div>
+    }
+  </div>
+}
