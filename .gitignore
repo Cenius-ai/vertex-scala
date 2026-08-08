@@ -1,0 +1,13 @@
+.env
+data/
+target/
+project/target/
+project/project/
+*.class
+*.log
+.idea/
+.vscode/
+*.iml
+.cache/
+dist/
+node_modules/
