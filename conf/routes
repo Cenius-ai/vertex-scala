@@ -1,0 +1,37 @@
+# Routes
+# Home
+GET     /                           controllers.HomeController.index(page: Int ?= 1)
+
+# Auth (form-based)
+GET     /login                      controllers.AuthController.loginFormPage()
+POST    /login                      controllers.AuthController.login()
+GET     /logout                     controllers.AuthController.logout()
+
+# Auth (OAuth2 — self-contained, no external network required)
+GET     /auth/login                 controllers.AuthController.oauthLogin()
+GET     /auth/authorize             controllers.AuthController.oauthAuthorize()
+GET     /auth/callback              controllers.AuthController.oauthCallback(code: String, state: String)
+
+# Questions
+GET     /questions/ask              controllers.QuestionController.askForm()
+POST    /questions                  controllers.QuestionController.create()
+GET     /questions/:id              controllers.QuestionController.show(id: Long)
+
+# Answers
+POST    /questions/:id/answers      controllers.AnswerController.create(id: Long)
+
+# Votes (AJAX — no CSRF, auth checked in action)
++ nocsrf
+POST    /votes                      controllers.VoteController.vote()
+
+# Comments (AJAX — no CSRF, auth checked in action)
++ nocsrf
+POST    /comments                   controllers.CommentController.create()
+
+# Users
+GET     /users/:id                  controllers.UserController.show(id: Long)
+GET     /profile/edit               controllers.UserController.editForm()
+POST    /profile/update             controllers.UserController.update()
+
+# Static assets
+GET     /assets/*file               controllers.Assets.at(path="/public", file)
