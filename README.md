@@ -1,6 +1,7 @@
 # Vertex — Scala monitoring dashboard reference implementation
 
-**Vertex** is a free, open-source monitoring dashboard built with Scala. Vertex is a developer Q&A forum built with Play (Scala) and H2 in-memory DB. Run it locally, deploy it as a self-hosted monitoring dashboard, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+**Vertex** is a free, open-source monitoring dashboard written in Scala. Vertex is a developer Q&A forum built with Play (Scala) and H2 in-memory DB. Every Vertex file — code, design, seeded demo data — ships in this repository under the Apache-2.0 license. Self-host it, or [remix Vertex on cenius.ai](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala) to get a custom build with full rebrand rights.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Scala-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,21 +17,11 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Vertex demo — monitoring dashboard built with Scala](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+▶ **[See it in action](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala)** — full demo on the project page · [MP4](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Vertex monitoring dashboard screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Vertex monitoring dashboard screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Vertex monitoring dashboard screenshot 3"/>
-
-## Features
-
-- GitHub OAuth Sign-In
-- User Profile Viewing and Editing
-- Post a Question
-- Post an Answer
-- Voting on Content
-- Commenting
-- Dark Mode Toggle
 
 ## Quick start
 
@@ -76,31 +67,41 @@ The UI supports light and dark modes. Click the theme toggle button (implemented
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
+## Features
+
+- GitHub OAuth Sign-In
+- User Profile Viewing and Editing
+- Post a Question
+- Post an Answer
+- Voting on Content
+- Commenting
+- Dark Mode Toggle
+
 ## Architecture
 
-Scala application, delivered as a complete, runnable project (106 files). Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
+Everything runs out of the box: a Scala codebase (106 files). `./install.sh` gets you from a fresh clone to a running instance with sample data in a single step. Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. Full setup details: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
-### How do I run Vertex on my own server?
+### How do I get Vertex running locally?
 
-`git clone` + `./install.sh` gets you a running instance — the install script provisions dependencies and demo data. Full steps live in [`INSTALL.md`](INSTALL.md); nothing external is needed to try it.
+It runs entirely on your own machine. Clone, run `./install.sh`, and follow [`INSTALL.md`](INSTALL.md) — the whole stack is in this repo, no external dependencies required.
 
-### Is there a no-code way to modify Vertex?
-
-Describe what you want changed on [cenius.ai](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala) — no code editing needed; the platform produces a fresh build you can download and deploy.
-
-### What is Vertex built with?
-
-The app is built with Scala. What you see in this repo is the full production source, demo data included. Highlights include voting on Content.
-
-### Does the Vertex license allow commercial use?
+### What license does Vertex use?
 
 Yes — it ships under the Apache-2.0 license, which permits commercial use, modification and redistribution. The full text is in [LICENSE](LICENSE).
 
 ### How do I make Vertex my own brand?
 
-Yes. You can edit the source directly under the MIT license, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala) — the platform route grants full rebrand and relicense rights over your derivative.
+Rebranding is straightforward under the MIT license — change what you want in the source. Or [open it on cenius.ai](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala): the platform handles the changes and grants full rebrand rights on the result.
+
+### Is Vertex editable without a developer?
+
+The easiest route: [visit the project on cenius.ai](https://cenius.ai/marketplace/p/vertex?ref=gh&utm_campaign=vertex-scala), tell the platform what to change, and collect the updated build. No source-editing needed.
+
+### What is Vertex built with?
+
+The app is built with Scala. What you see in this repo is the full production source, demo data included. Highlights include voting on Content.
 
 ## License & rebranding
 
