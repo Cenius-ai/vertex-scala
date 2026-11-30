@@ -79,7 +79,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-Everything runs out of the box: a Scala codebase (106 files). `./install.sh` gets you from a fresh clone to a running instance with sample data in a single step. Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. Full setup details: [`INSTALL.md`](INSTALL.md).
+Everything runs out of the box: a Scala codebase (53 files). `./install.sh` gets you from a fresh clone to a running instance with sample data in a single step. Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. Full setup details: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
